@@ -1,181 +1,375 @@
 :root {
-    --main-bg-color: rgba(69,69,69,1);
-    --main-bg-color-nav: rgba(105, 105, 105, 1);
-    --main-bg-color-github-panel: rgb(90, 90, 90);
-    --nav-hl-color: rgba(99,99,99,1);
-
-    font-family: 'Open Sans', sans-serif;
-    color: white;
+    color-scheme: dark;
+    --background: #111412;
+    --panel: #181d18;
+    --foreground: #f1f4ed;
+    --muted: #a8b1a8;
+    --line: #323a33;
+    --accent: #c8f68b;
+    --sans: system-ui, sans-serif;
+    --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    background: var(--background);
+    color: var(--foreground);
+    font: 1rem/1.55 var(--sans);
 }
 
-body {
-    background-color: var(--main-bg-color);
+* {
+    box-sizing: border-box;
+}
+
+body, h1, h2, h3, h4, p {
     margin: 0;
 }
 
-navbar {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    height: 50px;
-    padding-top: 15px;
-    padding-bottom: 15px;
-    backdrop-filter: blur(2em);
-    background-color: var(--main-bg-color-nav);
-    z-index: 1000;
+a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
 }
 
-.navber-item-wrapper {
-    margin-left: auto;
-    margin-right: auto;
+a:hover {
+    color: var(--accent);
 }
 
-.navbar-item
-{
-    display: inline-block;
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
 }
 
-.icon {
-    max-width: 50px;
-    max-height: 50px;
-    text-align: center;
-    border-radius: 50%;
+.skip-link {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1;
+    padding: 0.5rem 0.75rem;
+    background: var(--background);
+    transform: translateY(-200%);
 }
 
-navbar ul {
+.skip-link:focus {
+    transform: none;
+}
+
+.container {
+    width: min(68rem, calc(100% - 2 * clamp(1.25rem, 5vw, 4rem)));
+    margin-inline: auto;
+}
+
+.site-header {
+    border-bottom: 1px solid var(--line);
+}
+
+.header-inner, .nav-links, .contact-links {
     display: flex;
-    justify-content: center;
-    list-style-type: none;  
     align-items: center;
+}
+
+.header-inner {
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 4.25rem;
+}
+
+.monogram {
+    display: grid;
+    flex: 0 0 auto;
+    width: 2.375rem;
+    height: 2.375rem;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 0.35rem;
+    color: var(--accent);
+    font: 600 0.9rem/1 var(--mono);
+    text-decoration: none;
+}
+
+.monogram:hover {
+    border-color: var(--accent);
+}
+
+.nav-links, .contact-links, .timeline, .roles {
     margin: 0;
     padding: 0;
+    list-style: none;
 }
 
-navbar li {
-    display: inline-block;
-    width: auto;
-    height: 50px;
+.nav-links, .contact-links {
+    flex-wrap: wrap;
+    column-gap: clamp(0.875rem, 3.5vw, 2.5rem);
 }
 
-navbar a {
-    display: inline-block;
-    position: relative;
-    padding: 0 10px;
-    height: 50px;
-    line-height: 50px;
-    color: rgb(200,200,200);
-    font-size: 18px;
+.nav-links a, .contact-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 0.875rem;
     text-decoration: none;
-    text-decoration-style: solid;
-    white-space: nowrap;
 }
 
-navbar a:hover {
-    cursor: pointer;
-    text-decoration: underline;
-    color: rgb(255,255,255);
+.nav-links a:hover {
+    color: var(--accent);
 }
 
-#content {
-    margin-top: 80px;
-    margin-left: auto;
-    margin-right: auto;
-    padding: 10px 5% 10px 5%;
-    width: 50%;
+.intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 2rem 3rem;
+    padding-block: clamp(3.25rem, 8vw, 6.5rem);
 }
 
-#content p {
-    text-align: center;
+.intro h1 {
+    font-size: clamp(3.25rem, 9.5vw, 7.5rem);
+    font-weight: 720;
+    letter-spacing: -0.055em;
+    line-height: 0.98;
 }
 
-#content p a {
-    color: rgb(200,200,200);
-    text-decoration: underline;
-    text-decoration-style: solid;
+.intro-role {
+    margin-top: 1.25rem;
+    color: var(--accent);
+    font: 500 clamp(1rem, 2.75vw, 1.5rem)/1.3 var(--mono);
+    letter-spacing: -0.035em;
 }
 
-h1 {
-    margin-top: 100px;
-    text-align: center;
+.intro-details {
+    padding-left: 1rem;
+    border-left: 1px solid var(--line);
+    color: var(--muted);
 }
 
-.games iframe {
-    display: block;
-    margin: auto auto;
+.intro-details p + p {
+    margin-top: 0.5rem;
 }
 
-.github-panel {
-    margin: auto auto;
-    text-align: center;
-    /*background-color: var(--main-bg-color-github-panel);*/
+.intro-details strong {
+    color: var(--foreground);
+    font-weight: 600;
 }
 
-.github-panel a {
-    color: rgb(200,200,200);
-    text-decoration: underline;
-    text-decoration-style: solid;
+.section {
+    padding-block: clamp(2.25rem, 5vw, 4rem);
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 1rem;
 }
 
-.contact-list {
-    margin-top: 50px;
+.section-title {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 650;
+    letter-spacing: -0.05em;
+    line-height: 1.1;
+}
+
+#experience > .section-title {
+    margin-bottom: 1.5rem;
+}
+
+.timeline {
+    --panel-padding: clamp(1rem, 3vw, 1.875rem);
+    --rail-width: clamp(1.125rem, 3vw, 1.875rem);
+    --step-gap: 1.5rem;
     display: grid;
-    grid-template-columns: 25% 25% 25% 25%;
-    grid-template-rows: 75px 75px;
-    grid-template-areas: 
-    "emailTop githubTop linkedinTop itchioTop"
-    "emailBot githubBot linkedinBot itchioBot";
+    gap: var(--step-gap);
+    padding-inline-start: var(--rail-width);
+}
+
+.timeline-step {
+    position: relative;
+    min-width: 0;
+}
+
+.timeline-step::before, .timeline-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--panel-padding) + 0.875rem);
+    left: calc(0.25rem - var(--rail-width));
+}
+
+.timeline-step::before {
+    z-index: 1;
+    width: 0.55rem;
+    height: 0.55rem;
+    transform: translate(-50%, -50%);
+    border: 1px solid var(--muted);
+    border-radius: 50%;
+    background: var(--background);
+}
+
+.timeline-step:first-child::before {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.timeline-step:not(:last-child)::after {
+    height: calc(100% + var(--step-gap));
+    border-left: 1px solid var(--line);
+}
+
+.timeline-panel {
+    padding: var(--panel-padding);
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--panel);
+}
+
+.timeline, .timeline-step {
+    scroll-margin-top: 1rem;
+}
+
+.panel-heading, .roles li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.2rem 1rem;
+}
+
+.panel-heading {
+    margin-bottom: 1.25rem;
+    padding-bottom: 1.125rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.panel-heading h3 {
+    font-size: clamp(1.25rem, 3vw, 1.625rem);
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+}
+
+.studio-work {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 1.5rem clamp(1.25rem, 4vw, 3rem);
+}
+
+.roles li {
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.roles li:first-child {
+    padding-top: 0;
+}
+
+.roles li:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.roles h4 {
+    font-size: 1.0625rem;
+    font-weight: 600;
+}
+
+.dates {
+    color: var(--muted);
+    font: 0.875rem/1.55 var(--mono);
+}
+
+.roles li:first-child h4 {
+    color: var(--accent);
+}
+
+.responsibilities {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+}
+
+.responsibilities ul {
+    max-width: 74ch;
+    margin: 0.75rem 0 0;
+    padding-inline-start: 1.25rem;
+    color: var(--muted);
+}
+
+.responsibilities li + li {
+    margin-top: 0.5rem;
+}
+
+.games {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem 1.25rem;
+}
+
+.game a {
+    display: block;
+    text-decoration: none;
+}
+
+.game img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    background: var(--line);
+}
+
+.game a:hover img {
+    border-color: var(--accent);
+}
+
+.featured-game img {
+    aspect-ratio: 16 / 9;
+}
+
+.game h4 {
+    margin-top: 0.85rem;
+}
+
+.game h4, .responsibilities h4 {
+    font-size: 1.125rem;
+    font-weight: 650;
+    line-height: 1.3;
+}
+
+.program, .game p {
+    margin-top: 0.25rem;
+    color: var(--muted);
 }
 
 .contact {
-    justify-self: center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem 2rem;
 }
 
-.email-Top {
-    grid-area: emailTop;    
+.contact-links a {
+    color: var(--accent);
 }
 
-.email-Bot {
-    grid-area: emailBot;
+.contact-links a:hover {
+    color: var(--foreground);
 }
 
-.github-Top {
-    grid-area: githubTop;
+@media (max-width: 54rem) {
+    .studio-work {
+        grid-template-columns: 1fr;
+    }
 }
 
-.github-Bot {
-    grid-area: githubBot;
-}
+@media (max-width: 44rem) {
+    .intro, .contact {
+        flex-direction: column;
+        align-items: start;
+    }
 
-.linkedIn-Top {
-    grid-area: linkedinTop;
-}
+    .intro {
+        gap: 1.75rem;
+    }
 
-.linkedIn-Bot {
-    grid-area: linkedinTop;
-}
-
-.itchio-Top {
-    grid-area: itchioTop;
-}
-
-.itchio-Bot {
-    grid-area: itchioBot;
-}
-
-.contact-list a {
-    display: inline-block;
-    position: relative;
-    padding: 0 10px;
-    height: 50px;
-    line-height: 50px;
-    color: rgb(200,200,200);
-    font-size: 18px;
-    text-decoration: none;
-    text-decoration-style: solid;
-    white-space: nowrap;
-}
-
-.contact-list img {
-    width: 50px;
-    height: 50px;
+    .games {
+        grid-template-columns: 1fr;
+    }
 }

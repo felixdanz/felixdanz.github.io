@@ -6,6 +6,7 @@
     --muted: #52615a;
     --line: #d5dace;
     --accent: #44403c;
+    --responsibility-highlight: #8f2f0b;
     --sans: system-ui, sans-serif;
     --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
     background: var(--background);
@@ -22,6 +23,7 @@
         --muted: #acc0d6;
         --line: #2a415a;
         --accent: #7ccfff;
+        --responsibility-highlight: #ffb86b;
     }
 }
 
@@ -303,6 +305,10 @@ a:focus-visible {
 
 .responsibilities li + li {
     margin-top: 0.5rem;
+}
+
+.responsibilities strong {
+    color: var(--responsibility-highlight);
 }
 
 .games {

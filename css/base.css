@@ -1,16 +1,28 @@
 :root {
-    color-scheme: dark;
-    --background: #111412;
-    --panel: #181d18;
-    --foreground: #f1f4ed;
-    --muted: #a8b1a8;
-    --line: #323a33;
-    --accent: #c8f68b;
+    color-scheme: light;
+    --background: #f7f4ec;
+    --panel: #fffdf8;
+    --foreground: #1d2824;
+    --muted: #52615a;
+    --line: #d5dace;
+    --accent: #44403c;
     --sans: system-ui, sans-serif;
     --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
     background: var(--background);
     color: var(--foreground);
     font: 1rem/1.55 var(--sans);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --background: #0c1421;
+        --panel: #142235;
+        --foreground: #edf5ff;
+        --muted: #acc0d6;
+        --line: #2a415a;
+        --accent: #7ccfff;
+    }
 }
 
 * {

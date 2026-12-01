@@ -71,21 +71,56 @@ body.has-terrain {
 }
 
 .career-map-canvas::after {
-    --veil: color-mix(in srgb, var(--background) 76%, transparent);
+    --veil: color-mix(in srgb, var(--background) 88%, transparent);
     content: "";
     position: absolute;
     inset: 0;
     background: linear-gradient(to bottom,
-        var(--veil) calc(var(--map-top) - 4rem),
+        var(--veil) calc(var(--map-top) - 6rem),
         transparent calc(var(--map-top) + 5rem),
         transparent calc(var(--map-bottom) - 4rem),
-        var(--veil) calc(var(--map-bottom) + 5rem));
+        var(--veil) calc(var(--map-bottom) + 7rem));
 }
 
 @media (prefers-color-scheme: dark) {
     .career-map-canvas::after {
-        --veil: color-mix(in srgb, var(--background) 44%, transparent);
+        --veil: color-mix(in srgb, var(--background) 86%, transparent);
     }
+}
+
+/* Text outside the timeline cards sits on the terrain, so it gets a frosted backing
+   and the page dividers (drawn for a flat background) are dropped. */
+.has-terrain .site-header,
+.has-terrain .intro,
+.has-terrain .contact {
+    background: color-mix(in srgb, var(--background) 72%, transparent);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+.has-terrain .site-header {
+    border-bottom: 0;
+}
+
+.has-terrain .intro,
+.has-terrain .contact {
+    padding-inline: clamp(1rem, 3vw, 1.875rem);
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+}
+
+.has-terrain .intro {
+    margin-top: clamp(1.5rem, 4vw, 2.5rem);
+    padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.has-terrain .section {
+    border-top: 0;
+}
+
+.has-terrain .contact {
+    margin-block: 1.5rem clamp(1.5rem, 4vw, 2.5rem);
+    padding-block: clamp(1.25rem, 3vw, 2rem);
 }
 
 .has-scene .career-map-milestones {

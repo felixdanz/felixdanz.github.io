@@ -132,7 +132,7 @@ a:focus-visible {
     display: flex;
     justify-content: space-between;
     align-items: end;
-    gap: 2rem 3rem;
+    gap: 0.75rem 3rem;
     padding-block: clamp(3.25rem, 8vw, 6.5rem);
 }
 
@@ -144,25 +144,13 @@ a:focus-visible {
 }
 
 .intro-role {
-    margin-top: 1.25rem;
     color: var(--accent);
     font: 500 clamp(1rem, 2.75vw, 1.5rem)/1.3 var(--mono);
     letter-spacing: -0.035em;
 }
 
-.intro-details {
-    padding-left: 1rem;
-    border-left: 1px solid var(--line);
+.intro-location {
     color: var(--muted);
-}
-
-.intro-details p + p {
-    margin-top: 0.5rem;
-}
-
-.intro-details strong {
-    color: var(--foreground);
-    font-weight: 600;
 }
 
 .section {
@@ -418,7 +406,7 @@ a:focus-visible {
     }
 
     .intro {
-        gap: 1.75rem;
+        gap: 0.75rem;
     }
 
     .games {

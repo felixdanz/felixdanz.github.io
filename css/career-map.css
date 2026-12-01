@@ -10,9 +10,9 @@
 
 .career-map-milestones a {
     display: grid;
-    width: 9.5rem;
-    height: 3.6rem;
-    place-items: center;
+    width: 10.5rem;
+    justify-items: center;
+    gap: 0.3rem;
     padding: 0.45rem 0.85rem;
     border: 1px solid var(--line);
     border-radius: 0.4rem;
@@ -31,10 +31,26 @@
 
 .career-map-milestones img {
     width: 100%;
-    height: 100%;
+    height: 2.4rem;
     min-width: 0;
-    min-height: 0;
     object-fit: contain;
+}
+
+.milestone-note {
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.milestone-note small {
+    display: block;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    opacity: 0.75;
+}
+
+.career-map-milestones a[href="#games"] .milestone-note {
+    color: #4a4a4a;
 }
 
 .career-map-milestones a:is(:hover, [aria-current]) {
@@ -47,7 +63,8 @@
 
 .career-map.has-scene {
     position: relative;
-    height: clamp(20rem, 42vw, 29rem);
+    /* Short viewports shrink the map so the first timeline card still peeks in below it. */
+    height: clamp(18rem, min(42vw, 100svh - 28rem), 29rem);
 }
 
 body.has-terrain {
@@ -110,8 +127,16 @@ body.has-terrain {
 }
 
 .has-terrain .intro {
-    margin-top: clamp(1.5rem, 4vw, 2.5rem);
-    padding-block: clamp(2rem, 5vw, 4rem);
+    margin-top: clamp(1rem, 3vw, 2rem);
+    padding-block: clamp(1.25rem, 3vw, 2rem);
+}
+
+.has-terrain .intro h1 {
+    font-size: clamp(2.75rem, 6.5vw, 5rem);
+}
+
+.has-terrain #experience {
+    padding-top: clamp(1.5rem, 3vw, 2.5rem);
 }
 
 .has-terrain .section {

@@ -81,14 +81,58 @@ function createScene(THREE) {
     rimGeometry.rotateZ(Math.PI / 6);
     rimGeometry.rotateX(-Math.PI / 2);
 
-    const terrain = [0x29443f, 0x35534a, 0x436056, 0x4d6452]
-        .map((color) => new THREE.MeshLambertMaterial({ color }));
-    const routeTerrain = new THREE.MeshLambertMaterial({ color: 0x606d4d });
+    function palette(...colors) {
+        return colors.map((color) => new THREE.MeshLambertMaterial({ color }));
+    }
+    const grass = palette(0x527447, 0x55774a, 0x58794b);
+    const alpine = palette(0xa6b8bf, 0xb9c9cd, 0xccd6d5);
+    const sand = palette(0xc09a65, 0xcaa571, 0xd2ad78);
     const routePaint = new THREE.MeshBasicMaterial({ color: 0xe9a75b });
     const explored = new THREE.MeshBasicMaterial({ color: 0xadc4ad });
     const active = new THREE.MeshBasicMaterial({ color: 0xffda92 });
-    const needles = new THREE.MeshLambertMaterial({ color: 0x213f36 });
-    const treeGeometry = new THREE.ConeGeometry(0.19, 0.62, 5);
+    const shapes = {
+        cone: new THREE.ConeGeometry(0.5, 1, 6),
+        pillar: new THREE.CylinderGeometry(0.46, 0.5, 1, 6),
+        gem: new THREE.OctahedronGeometry(0.5),
+    };
+    const sceneryMaterial = new THREE.MeshLambertMaterial({ flatShading: true });
+    const scenery = new THREE.Group();
+    scene.add(scenery);
+    const transform = new THREE.Object3D();
+    function decorate(parts, biome, origin, sample, variant, oasis) {
+        function add(shape, color, x, y, z, width, height, depth = width, yaw = 0, tilt = 0) {
+            transform.position.set(origin.x + x, origin.y + y, origin.z + z);
+            transform.rotation.set(0, yaw, tilt, "YXZ");
+            transform.scale.set(width, height, depth);
+            transform.updateMatrix();
+            parts[shape].push({ matrix: transform.matrix.clone(), color });
+        }
+
+        if (oasis) {
+            add("pillar", 0x839951, 0, 0.02, 0, 1.65, 0.04, 1.38);
+            add("pillar", 0x358e93, -0.07, 0.05, 0.04, 1.38, 0.04, 1.04);
+            add("pillar", 0x68b6af, -0.22, 0.075, 0.08, 0.60, 0.02, 0.39);
+            for (const [x, z, h] of [[0.35, -0.23, 0.94], [-0.48, -0.18, 0.63]]) {
+                add("pillar", 0x94653f, x, h / 2, z, 0.11, h);
+                for (let i = 0; i < 6; i++) {
+                    const angle = i * Math.PI / 3 + x;
+                    const reach = 0.24 * h;
+                    add("gem", i % 2 ? 0x488357 : 0x67934f,
+                        x + reach * Math.cos(angle), h - 0.045, z - reach * Math.sin(angle),
+                        reach * 2.4, 0.12, reach, angle, -0.26);
+                }
+            }
+        } else if (biome === alpine && sample > 0.38) {
+            const h = 0.9 + variant * 0.85;
+            add("cone", 0x627785, -0.12, h / 2, 0, 1.32, h);
+            add("cone", 0xe7eeec, -0.12, h * 0.81, 0, 0.52, h * 0.39);
+            add("cone", 0x83939a, 0.36, 0.28, 0.16, 0.66, 0.56);
+        } else if (biome === sand && sample > 0.73) {
+            add("gem", 0xb68357, -0.19, 0.1, 0.08, 0.64, 0.42, 0.43, variant);
+            add("gem", 0xd1a073, 0.19, 0.08, -0.08, 0.36, 0.28, 0.31);
+        }
+    }
+
     const routeHeight = 0.49;
     const pickable = [];
 
@@ -102,7 +146,13 @@ function createScene(THREE) {
 
     function fitTerrain() {
         board.clear();
+        for (const batch of scenery.children) batch.dispose();
+        scenery.clear();
+        const parts = Object.fromEntries(Object.keys(shapes).map((shape) => [shape, []]));
         pickable.length = 0;
+        // Anchor the oasis inside the visible desert, including on narrow screens.
+        const oasisRow = 1;
+        const oasisColumn = Math.round(camera.right * 0.78 / Math.sqrt(3) - oasisRow / 2);
         const firstRow = Math.floor(-camera.top / (1.5 * groundScale)) - 2;
         const lastRow = Math.ceil(-camera.bottom / (1.5 * groundScale)) + 2;
         for (let r = firstRow; r <= lastRow; r++) {
@@ -114,9 +164,13 @@ function createScene(THREE) {
                 const milestone = milestonesByHex.get(key);
                 const noise = Math.sin(q * 127.1 + r * 311.7) * 43758.5453;
                 const sample = noise - Math.floor(noise);
-                const ridge = (1 + Math.cos(q * 0.68 + r * 0.87)) / 2;
-                const height = onRoute || milestone ? routeHeight : 0.14 + 0.25 * ridge + 0.14 * sample;
-                const material = onRoute ? routeTerrain : terrain[Math.floor(sample * terrain.length)];
+                const origin = point(q, r, 0);
+                const border = 3.45 + 0.38 * Math.sin(origin.z * 0.52);
+                const west = Math.max(0, -origin.x - border);
+                const east = Math.max(0, origin.x - border);
+                const biome = west > 0 ? alpine : east > 0 ? sand : grass;
+                const height = routeHeight + Math.min(1.7, west * 0.32) - Math.min(0.39, east * 0.12);
+                const material = biome[Math.floor(sample * biome.length)];
                 const tile = new THREE.Mesh(tileGeometry, material);
                 tile.scale.y = height;
                 tile.position.copy(point(q, r, height / 2));
@@ -131,12 +185,21 @@ function createScene(THREE) {
                     pickable.push(tile);
                 }
 
-                if (!onRoute && !milestone && ridge > 0.5 && sample > 0.62) {
-                    const tree = new THREE.Mesh(treeGeometry, needles);
-                    tree.position.copy(point(q, r, height + 0.27));
-                    board.add(tree);
+                if (biome !== grass && !onRoute && !milestone) {
+                    origin.y = height;
+                    const variant = Math.abs(Math.sin(q * 45.7 + r * 18.3));
+                    decorate(parts, biome, origin, sample, variant, q === oasisColumn && r === oasisRow);
                 }
             }
+        }
+        for (const [shape, instances] of Object.entries(parts)) {
+            if (!instances.length) continue;
+            const batch = new THREE.InstancedMesh(shapes[shape], sceneryMaterial, instances.length);
+            instances.forEach(({ matrix, color }, index) => {
+                batch.setMatrixAt(index, matrix);
+                batch.setColorAt(index, new THREE.Color(color));
+            });
+            scenery.add(batch);
         }
     }
 
@@ -191,7 +254,7 @@ function createScene(THREE) {
                     float t = clamp(dot(offset, segment) / dot(segment, segment), 0.0, 1.0);
                     distanceToRoute = min(distanceToRoute, length(offset - t * segment));
                 }
-                float radius = 14.0 * smoothstep(0.98, 8.0, distanceToRoute);
+                float radius = 6.0 * smoothstep(0.98, 8.0, distanceToRoute);
                 vec3 color = texture2D(terrainImage, screenUV).rgb;
                 float totalWeight = 1.0;
                 if (radius > 0.01) {
@@ -237,7 +300,7 @@ function createScene(THREE) {
         const { width, height } = bounds;
         if (!width || !height || !slot.width || !slot.height) return;
 
-        const unitsPerPixel = Math.max(6.3 / slot.height, 10 / slot.width);
+        const unitsPerPixel = Math.max(6.3 / slot.height, 13.5 / slot.width);
         const left = slot.left - bounds.left;
         const top = slot.top - bounds.top;
         camera.left = -(left + slot.width / 2) * unitsPerPixel;

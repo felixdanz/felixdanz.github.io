@@ -9,8 +9,11 @@
     <title>Felix Danz | Game Programmer</title>
     <link rel="icon" type="image/png" href="resources/icons/favicon.png">
     <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/career-map.css">
+    <script defer src="js/career-map.js"></script>
 </head>
 <body id="top">
+    <div class="career-map-canvas" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
@@ -41,8 +44,19 @@
         <section id="experience" class="section" aria-labelledby="experience-title">
             <h2 id="experience-title" class="section-title">Timeline</h2>
 
+            <div class="career-map" hidden>
+                <nav class="career-map-milestones" aria-label="Career milestones">
+                    <a href="#games" data-hex="-2,2" data-date="2019-10">
+                        <img src="resources/icons/s4g.png" width="355" height="167" alt="S4G School for Games">
+                    </a>
+                    <a href="#stratosphere" data-hex="2,-1" data-date="2023-12">
+                        <img src="resources/icons/stratosphere-games.svg" width="616" height="175" alt="Stratosphere Games">
+                    </a>
+                </nav>
+            </div>
+
             <ol id="projects" class="timeline" role="list">
-                <li class="timeline-step">
+                <li id="stratosphere" class="timeline-step">
                     <article class="timeline-panel" aria-labelledby="stratosphere-title">
                         <header class="panel-heading">
                             <h3 id="stratosphere-title">Stratosphere Games GmbH</h3>

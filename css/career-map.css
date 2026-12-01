@@ -1,0 +1,144 @@
+.career-map {
+    margin-bottom: 1rem;
+}
+
+.career-map-milestones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.career-map-milestones a {
+    display: grid;
+    width: 9.5rem;
+    height: 3.6rem;
+    place-items: center;
+    padding: 0.45rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 0.4rem;
+    background: #172725;
+    color: white;
+    font-size: 0.875rem;
+    font-weight: 650;
+    line-height: 1.25;
+    text-decoration: none;
+}
+
+.career-map-milestones a[href="#games"] {
+    background: white;
+    color: #242424;
+}
+
+.career-map-milestones img {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    object-fit: contain;
+}
+
+.career-map-milestones a:is(:hover, [aria-current]) {
+    border-color: var(--accent);
+}
+
+.career-map-canvas {
+    display: none;
+}
+
+.career-map.has-scene {
+    position: relative;
+    height: clamp(20rem, 42vw, 29rem);
+}
+
+body.has-terrain {
+    position: relative;
+    isolation: isolate;
+}
+
+.has-terrain .career-map-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: block;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.career-map-canvas canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.career-map-canvas::after {
+    --veil: color-mix(in srgb, var(--background) 76%, transparent);
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom,
+        var(--veil) calc(var(--map-top) - 4rem),
+        transparent calc(var(--map-top) + 5rem),
+        transparent calc(var(--map-bottom) - 4rem),
+        var(--veil) calc(var(--map-bottom) + 5rem));
+}
+
+@media (prefers-color-scheme: dark) {
+    .career-map-canvas::after {
+        --veil: color-mix(in srgb, var(--background) 44%, transparent);
+    }
+}
+
+.has-scene .career-map-milestones {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.has-scene .career-map-milestones a {
+    position: absolute;
+    left: var(--marker-x);
+    top: var(--marker-y);
+    max-width: 36%;
+    padding-inline: clamp(0.35rem, 1.65vw, 0.85rem);
+    transform: translate(-50%, calc(-100% - 0.625rem));
+    border-color: #b7c8b7;
+    text-align: center;
+    overflow-wrap: anywhere;
+    box-shadow: 0 0.25rem 0.75rem #0a1618aa;
+    pointer-events: auto;
+}
+
+.has-scene .career-map-milestones a::after {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    height: 0.625rem;
+    border-left: 1px solid #b7c8b7;
+    content: "";
+}
+
+.has-scene .career-map-milestones a:hover {
+    border-color: white;
+}
+
+.career-map-milestones a[aria-current] {
+    border-color: #ffda92;
+    box-shadow: 0 0 0 2px #ffda92, 0 0.25rem 0.75rem #0a1618aa;
+}
+
+.has-scene .career-map-milestones a[aria-current]::after {
+    border-color: #ffda92;
+}
+
+.has-scene .career-map-milestones a:focus-visible {
+    outline-color: #ffda92;
+}
+
+#experience.has-map > .timeline {
+    padding-inline-start: 0;
+}
+
+#experience.has-map > .timeline > .timeline-step::before,
+#experience.has-map > .timeline > .timeline-step::after {
+    display: none;
+}

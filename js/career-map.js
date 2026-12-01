@@ -46,7 +46,7 @@ selectFromLocation();
 map.closest("#experience").classList.add("has-map");
 map.hidden = false;
 
-const canvasHost = map.querySelector(".career-map-canvas");
+const canvasHost = document.querySelector(".career-map-canvas");
 const canvas = document.createElement("canvas");
 const context = canvas.getContext("webgl2", { antialias: true, alpha: false });
 
@@ -59,13 +59,11 @@ if (context) {
 
 function createScene(THREE) {
     const renderer = new THREE.WebGLRenderer({ canvas, context });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setClearColor(0x101f21);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(0x101f21, 13, 30);
-    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 60);
-    camera.position.set(0, 10, 11);
+    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 500);
+    camera.position.set(0, 100, 110);
     camera.lookAt(0, 0, 0);
 
     scene.add(new THREE.HemisphereLight(0xffefd7, 0x546d72, 1.55));
@@ -98,34 +96,46 @@ function createScene(THREE) {
         return new THREE.Vector3(Math.sqrt(3) * (q + r / 2), height, 1.5 * r);
     }
 
-    for (let r = -9; r <= 9; r++) {
-        for (let q = -13; q <= 13; q++) {
-            const key = String([q, r]);
-            const onRoute = routeTiles.has(key);
-            const milestone = milestonesByHex.get(key);
-            const noise = Math.sin(q * 127.1 + r * 311.7) * 43758.5453;
-            const sample = noise - Math.floor(noise);
-            const ridge = (1 + Math.cos(q * 0.68 + r * 0.87)) / 2;
-            const height = onRoute || milestone ? routeHeight : 0.14 + 0.25 * ridge + 0.14 * sample;
-            const material = onRoute ? routeTerrain : terrain[Math.floor(sample * terrain.length)];
-            const tile = new THREE.Mesh(tileGeometry, material);
-            tile.scale.y = height;
-            tile.position.copy(point(q, r, height / 2));
-            scene.add(tile);
+    const board = new THREE.Group();
+    scene.add(board);
+    const groundScale = camera.position.y / camera.position.length();
 
-            if (milestone) {
-                const rim = new THREE.Mesh(rimGeometry, explored);
-                rim.position.copy(point(q, r, height + 0.015));
-                scene.add(rim);
-                milestone.rim = rim;
-                tile.userData.milestone = milestone;
-                pickable.push(tile);
-            }
+    function fitTerrain() {
+        board.clear();
+        pickable.length = 0;
+        const firstRow = Math.floor(-camera.top / (1.5 * groundScale)) - 2;
+        const lastRow = Math.ceil(-camera.bottom / (1.5 * groundScale)) + 2;
+        for (let r = firstRow; r <= lastRow; r++) {
+            const firstColumn = Math.floor(camera.left / Math.sqrt(3) - r / 2) - 1;
+            const lastColumn = Math.ceil(camera.right / Math.sqrt(3) - r / 2) + 1;
+            for (let q = firstColumn; q <= lastColumn; q++) {
+                const key = String([q, r]);
+                const onRoute = routeTiles.has(key);
+                const milestone = milestonesByHex.get(key);
+                const noise = Math.sin(q * 127.1 + r * 311.7) * 43758.5453;
+                const sample = noise - Math.floor(noise);
+                const ridge = (1 + Math.cos(q * 0.68 + r * 0.87)) / 2;
+                const height = onRoute || milestone ? routeHeight : 0.14 + 0.25 * ridge + 0.14 * sample;
+                const material = onRoute ? routeTerrain : terrain[Math.floor(sample * terrain.length)];
+                const tile = new THREE.Mesh(tileGeometry, material);
+                tile.scale.y = height;
+                tile.position.copy(point(q, r, height / 2));
+                board.add(tile);
 
-            if (!onRoute && !milestone && ridge > 0.5 && sample > 0.62) {
-                const tree = new THREE.Mesh(treeGeometry, needles);
-                tree.position.copy(point(q, r, height + 0.27));
-                scene.add(tree);
+                if (milestone) {
+                    const rim = new THREE.Mesh(rimGeometry, explored);
+                    rim.position.copy(point(q, r, height + 0.015));
+                    board.add(rim);
+                    milestone.rim = rim;
+                    tile.userData.milestone = milestone;
+                    pickable.push(tile);
+                }
+
+                if (!onRoute && !milestone && ridge > 0.5 && sample > 0.62) {
+                    const tree = new THREE.Mesh(treeGeometry, needles);
+                    tree.position.copy(point(q, r, height + 0.27));
+                    board.add(tree);
+                }
             }
         }
     }
@@ -144,30 +154,97 @@ function createScene(THREE) {
         scene.add(segment);
     }
 
+    // Sample progressively coarser mip levels as the ground recedes from the route.
+    const target = new THREE.WebGLRenderTarget(1, 1, {
+        generateMipmaps: true,
+        minFilter: THREE.LinearMipmapLinearFilter,
+    });
+    const focus = new THREE.ShaderMaterial({
+        uniforms: {
+            terrainImage: { value: target.texture },
+            route: { value: routePoints.map(() => new THREE.Vector2()) },
+            groundSize: { value: new THREE.Vector2() },
+            pixelRatio: { value: 1 },
+        },
+        vertexShader: `
+            varying vec2 screenUV;
+            void main() {
+                screenUV = uv;
+                gl_Position = vec4(position.xy, 0.0, 1.0);
+            }`,
+        fragmentShader: `
+            varying vec2 screenUV;
+            uniform sampler2D terrainImage;
+            uniform vec2 route[${routePoints.length}];
+            uniform vec2 groundSize;
+            uniform float pixelRatio;
+
+            void main() {
+                float distanceToRoute = 1e5;
+                for (int i = 1; i < ${routePoints.length}; i++) {
+                    vec2 offset = (screenUV - route[i - 1]) * groundSize;
+                    vec2 segment = (route[i] - route[i - 1]) * groundSize;
+                    float t = clamp(dot(offset, segment) / dot(segment, segment), 0.0, 1.0);
+                    distanceToRoute = min(distanceToRoute, length(offset - t * segment));
+                }
+                float blur = smoothstep(0.98, 8.0, distanceToRoute);
+                float level = log2(1.0 + 14.0 * pixelRatio * blur);
+                gl_FragColor = textureLod(terrainImage, screenUV, level);
+                #include <colorspace_fragment>
+            }`,
+        depthTest: false,
+        depthWrite: false,
+    });
+    const screen = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), focus);
+    screen.frustumCulled = false;
+
     updateScene = () => {
         for (const entry of milestones) {
             entry.rim.material = entry === selected ? active : explored;
         }
+        renderer.setRenderTarget(target);
         renderer.render(scene, camera);
+        renderer.setRenderTarget(null);
+        renderer.render(screen, camera);
     };
 
     function resize() {
-        const { clientWidth: width, clientHeight: height } = canvasHost;
-        if (!width || !height) return;
-        const aspect = width / height;
-        const viewHeight = Math.max(6.3, 10 / aspect);
-        camera.top = viewHeight / 2;
-        camera.bottom = -camera.top;
-        camera.right = camera.top * aspect;
-        camera.left = -camera.right;
+        const bounds = canvasHost.getBoundingClientRect();
+        const slot = map.getBoundingClientRect();
+        const { width, height } = bounds;
+        if (!width || !height || !slot.width || !slot.height) return;
+
+        const unitsPerPixel = Math.max(6.3 / slot.height, 10 / slot.width);
+        const left = slot.left - bounds.left;
+        const top = slot.top - bounds.top;
+        camera.left = -(left + slot.width / 2) * unitsPerPixel;
+        camera.top = (top + slot.height / 2) * unitsPerPixel;
+        camera.right = camera.left + width * unitsPerPixel;
+        camera.bottom = camera.top - height * unitsPerPixel;
         camera.updateProjectionMatrix();
-        renderer.setSize(width, height);
-        updateScene();
+        camera.updateMatrixWorld();
+        fitTerrain();
+
+        const maxSize = renderer.capabilities.maxTextureSize;
+        const ratio = Math.min(window.devicePixelRatio, 1.5, Math.sqrt(4e6 / (width * height)),
+            maxSize / width, maxSize / height);
+        renderer.setPixelRatio(ratio);
+        renderer.setSize(width, height, false);
+        target.setSize(canvas.width, canvas.height);
+        focus.uniforms.pixelRatio.value = ratio;
+        focus.uniforms.groundSize.value.set(width * unitsPerPixel, height * unitsPerPixel / groundScale);
+        routePoints.forEach((point, index) => {
+            const anchor = point.clone().project(camera);
+            focus.uniforms.route.value[index].set((anchor.x + 1) / 2, (anchor.y + 1) / 2);
+        });
+        canvasHost.style.setProperty("--map-top", `${top}px`);
+        canvasHost.style.setProperty("--map-bottom", `${top + slot.height}px`);
         for (const { hex: [q, r], link } of milestones) {
             const anchor = point(q, r, routeHeight + 0.1).project(camera);
-            link.style.setProperty("--marker-x", `${(anchor.x + 1) * 50}%`);
-            link.style.setProperty("--marker-y", `${(1 - anchor.y) * 50}%`);
+            link.style.setProperty("--marker-x", `${(anchor.x + 1) * width / 2 - left}px`);
+            link.style.setProperty("--marker-y", `${(1 - anchor.y) * height / 2 - top}px`);
         }
+        updateScene();
     }
 
     const raycaster = new THREE.Raycaster();
@@ -182,16 +259,20 @@ function createScene(THREE) {
         return raycaster.intersectObjects(pickable, false)[0]?.object.userData.milestone;
     }
 
-    canvas.addEventListener("pointermove", (event) => {
-        canvas.style.cursor = pick(event) ? "pointer" : "";
+    map.addEventListener("pointermove", (event) => {
+        map.style.cursor = pick(event) ? "pointer" : "";
     });
-    canvas.addEventListener("click", (event) => {
+    map.addEventListener("click", (event) => {
+        if (event.target.closest("a")) return;
         const milestone = pick(event);
         if (milestone) navigateTo(milestone);
     });
 
     canvasHost.append(canvas);
+    document.body.classList.add("has-terrain");
     map.classList.add("has-scene");
     resize();
-    new ResizeObserver(resize).observe(canvasHost);
+    const observer = new ResizeObserver(resize);
+    observer.observe(canvasHost);
+    observer.observe(map);
 }

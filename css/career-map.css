@@ -34,24 +34,49 @@
 .career-map.has-scene {
     position: relative;
     height: clamp(20rem, 42vw, 29rem);
-    overflow: hidden;
-    border: 1px solid #293d39;
-    border-radius: 0.75rem;
-    background: #101f21;
 }
 
-.has-scene .career-map-canvas,
+body.has-terrain {
+    position: relative;
+    isolation: isolate;
+}
+
+.has-terrain .career-map-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: block;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.career-map-canvas canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.career-map-canvas::after {
+    --veil: color-mix(in srgb, var(--background) 76%, transparent);
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom,
+        var(--veil) calc(var(--map-top) - 4rem),
+        transparent calc(var(--map-top) + 5rem),
+        transparent calc(var(--map-bottom) - 4rem),
+        var(--veil) calc(var(--map-bottom) + 5rem));
+}
+
+@media (prefers-color-scheme: dark) {
+    .career-map-canvas::after {
+        --veil: color-mix(in srgb, var(--background) 44%, transparent);
+    }
+}
+
 .has-scene .career-map-milestones {
     position: absolute;
     inset: 0;
-}
-
-.has-scene .career-map-canvas,
-.career-map-canvas canvas {
-    display: block;
-}
-
-.has-scene .career-map-milestones {
     pointer-events: none;
 }
 

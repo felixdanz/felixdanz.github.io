@@ -48,7 +48,7 @@ map.hidden = false;
 
 const canvasHost = document.querySelector(".career-map-canvas");
 const canvas = document.createElement("canvas");
-const context = canvas.getContext("webgl2", { antialias: true, alpha: false });
+const context = canvas.getContext("webgl2", { antialias: false, depth: false, alpha: false });
 
 // Keep the HTML timeline usable if WebGL or the Three.js module is unavailable.
 if (context) {
@@ -154,17 +154,21 @@ function createScene(THREE) {
         scene.add(segment);
     }
 
-    // Sample progressively coarser mip levels as the ground recedes from the route.
     const target = new THREE.WebGLRenderTarget(1, 1, {
-        generateMipmaps: true,
-        minFilter: THREE.LinearMipmapLinearFilter,
+        samples: Math.min(4, renderer.capabilities.maxSamples),
+        resolveDepthBuffer: false,
+        colorSpace: THREE.SRGBColorSpace,
+    });
+    const horizontalBlur = new THREE.WebGLRenderTarget(1, 1, {
+        depthBuffer: false,
+        colorSpace: THREE.SRGBColorSpace,
     });
     const focus = new THREE.ShaderMaterial({
         uniforms: {
             terrainImage: { value: target.texture },
             route: { value: routePoints.map(() => new THREE.Vector2()) },
             groundSize: { value: new THREE.Vector2() },
-            pixelRatio: { value: 1 },
+            blurAxis: { value: new THREE.Vector2() },
         },
         vertexShader: `
             varying vec2 screenUV;
@@ -177,7 +181,7 @@ function createScene(THREE) {
             uniform sampler2D terrainImage;
             uniform vec2 route[${routePoints.length}];
             uniform vec2 groundSize;
-            uniform float pixelRatio;
+            uniform vec2 blurAxis;
 
             void main() {
                 float distanceToRoute = 1e5;
@@ -187,9 +191,21 @@ function createScene(THREE) {
                     float t = clamp(dot(offset, segment) / dot(segment, segment), 0.0, 1.0);
                     distanceToRoute = min(distanceToRoute, length(offset - t * segment));
                 }
-                float blur = smoothstep(0.98, 8.0, distanceToRoute);
-                float level = log2(1.0 + 14.0 * pixelRatio * blur);
-                gl_FragColor = textureLod(terrainImage, screenUV, level);
+                float radius = 14.0 * smoothstep(0.98, 8.0, distanceToRoute);
+                vec3 color = texture2D(terrainImage, screenUV).rgb;
+                float totalWeight = 1.0;
+                if (radius > 0.01) {
+                    // This pass spans three Gaussian standard deviations on either side.
+                    for (int i = 1; i <= 12; i++) {
+                        float t = float(i) / 12.0;
+                        float weight = exp(-4.5 * t * t);
+                        vec2 offset = blurAxis * (radius * t);
+                        color += weight * (texture2D(terrainImage, screenUV - offset).rgb
+                                         + texture2D(terrainImage, screenUV + offset).rgb);
+                        totalWeight += 2.0 * weight;
+                    }
+                }
+                gl_FragColor = vec4(color / totalWeight, 1.0);
                 #include <colorspace_fragment>
             }`,
         depthTest: false,
@@ -204,6 +220,13 @@ function createScene(THREE) {
         }
         renderer.setRenderTarget(target);
         renderer.render(scene, camera);
+        const ratio = renderer.getPixelRatio();
+        focus.uniforms.terrainImage.value = target.texture;
+        focus.uniforms.blurAxis.value.set(ratio / target.width, 0);
+        renderer.setRenderTarget(horizontalBlur);
+        renderer.render(screen, camera);
+        focus.uniforms.terrainImage.value = horizontalBlur.texture;
+        focus.uniforms.blurAxis.value.set(0, ratio / target.height);
         renderer.setRenderTarget(null);
         renderer.render(screen, camera);
     };
@@ -226,12 +249,12 @@ function createScene(THREE) {
         fitTerrain();
 
         const maxSize = renderer.capabilities.maxTextureSize;
-        const ratio = Math.min(window.devicePixelRatio, 1.5, Math.sqrt(4e6 / (width * height)),
+        const ratio = Math.min(window.devicePixelRatio, 2, Math.sqrt(5e6 / (width * height)),
             maxSize / width, maxSize / height);
         renderer.setPixelRatio(ratio);
         renderer.setSize(width, height, false);
         target.setSize(canvas.width, canvas.height);
-        focus.uniforms.pixelRatio.value = ratio;
+        horizontalBlur.setSize(canvas.width, canvas.height);
         focus.uniforms.groundSize.value.set(width * unitsPerPixel, height * unitsPerPixel / groundScale);
         routePoints.forEach((point, index) => {
             const anchor = point.clone().project(camera);

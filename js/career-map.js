@@ -73,7 +73,7 @@ function createScene(THREE) {
 
     const school = milestones.find(({ panel }) => panel.id === "games");
     const studio = milestones.find(({ panel }) => panel.id === "stratosphere");
-    const route = [school.hex, [-1, 1], [0, 1], [1, 0], studio.hex];
+    const route = [school.hex, [-1, 2], [0, 1], [1, 0], studio.hex];
     const milestonesByHex = new Map(milestones.map((entry) => [String(entry.hex), entry]));
     const tileGeometry = new THREE.CylinderGeometry(0.985, 0.985, 1, 6);
     const tileMaterial = new THREE.MeshLambertMaterial();
@@ -124,8 +124,8 @@ function createScene(THREE) {
 
     // Ground colors along a cold-to-hot gradient; tiles sample it so biomes bleed into each other.
     const climate = [
-        [-6.5, 0x9eabae], [-4.6, 0x7e8d8a], [-3.1, 0x5d7c5c], [-1.4, 0x3f6940],
-        [0.9, 0x5a8944], [2.5, 0x90954e], [3.8, 0xc19c66], [6, 0xd6b07a],
+        [-6.8, 0x9eabae], [-5.1, 0x7e8d8a], [-3.7, 0x5d7c5c], [-1.8, 0x3f6940],
+        [1.2, 0x5a8944], [3.1, 0x90954e], [4.4, 0xc19c66], [6.4, 0xd6b07a],
     ].map(([t, color]) => [t, new THREE.Color(color)]);
     function climateColor(t, out) {
         if (t <= climate[0][0]) return out.copy(climate[0][1]);
@@ -265,6 +265,9 @@ function createScene(THREE) {
     scene.add(board);
     const groundScale = camera.position.y / camera.position.length();
     let tiles;
+    // Distance between two deserts along the diagonal, and an arbitrary phase for the bands.
+    const climatePeriod = 28;
+    const climateOffset = 5.3;
 
     function fitTerrain() {
         board.clear();
@@ -274,9 +277,6 @@ function createScene(THREE) {
         const parts = Object.fromEntries(Object.keys(shapes).map((shape) => [shape, []]));
         const ground = [];
         pickable.length = 0;
-        // Anchor the oasis inside the visible desert, including on narrow screens.
-        const oasisRow = 1;
-        const oasisColumn = Math.round(camera.right * 0.78 / Math.sqrt(3) - oasisRow / 2);
         const firstRow = Math.floor(-camera.top / (1.5 * groundScale)) - 2;
         const lastRow = Math.ceil(-camera.bottom / (1.5 * groundScale)) + 2;
         for (let r = firstRow; r <= lastRow; r++) {
@@ -286,20 +286,25 @@ function createScene(THREE) {
                 const key = String([q, r]);
                 const milestone = milestonesByHex.get(key);
                 const near = Math.min(3, routeDistance(q, r));
-                const oasis = q === oasisColumn && r === oasisRow;
                 const sample = hash(q, r);
                 const origin = point(q, r, 0);
                 const { x, z } = origin;
 
-                // Warp the west-to-east climate with noise so biome borders meander and overlap.
-                const t = x + (fbm(x * 0.16, z * 0.16) - 0.5) * 5.5;
-                const alpine = smoothstep(-2.2, -6.4, t);
-                const desert = oasis ? 1 : smoothstep(2.4, 5.2, t);
+                // Climate bands run diagonally (45° on screen) and repeat down the page. Their phase
+                // is unrelated to the route, so waypoints land on whatever terrain is there.
+                // Noise warps the bands so borders meander and overlap.
+                const diagonal = (x + z * groundScale) / Math.SQRT2 + climateOffset;
+                const wave = 1 - 4 * Math.abs(diagonal / climatePeriod - Math.floor(diagonal / climatePeriod) - 0.5);
+                const t = Math.max(-7, Math.min(7, wave * 8)) + (fbm(x * 0.16, z * 0.16) - 0.5) * 5.5;
+                const alpine = smoothstep(-3, -6.8, t);
+                const desert = smoothstep(3.1, 5.8, t);
+                // Occasional oases deep inside a desert.
+                const oasis = near >= 3 && desert > 0.97 && hash(q, r, 5) < 0.05;
                 const meadow = 1 - alpine - desert;
                 const relief = fbm(x * 0.32 + 40, z * 0.32 + 40);
                 const moisture = fbm(x * 0.22 + 90, z * 0.22 + 20);
                 const forest = fbm(x * 0.45 + 13, z * 0.45 + 71);
-                const lake = !oasis && near >= 2 && Math.abs(t) < 2.2 && moisture > 0.64;
+                const lake = !oasis && near >= 2 && Math.abs(t) < 2 && moisture > 0.68;
 
                 let height = routeHeight
                     + alpine * (0.3 + 1.7 * relief)

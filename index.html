@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Felix Danz, gameplay programmer at Stratosphere Games in Berlin. A timeline of my roles, education, and games.">
-    <meta name="theme-color" content="#f7f4ec" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0c1421" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#f4f1e8" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0d131a" media="(prefers-color-scheme: dark)">
     <title>Felix Danz | Game Programmer</title>
     <link rel="icon" type="image/png" href="resources/icons/favicon.png">
     <link rel="stylesheet" href="css/base.css">
@@ -30,9 +30,14 @@
     </header>
 
     <main id="main" class="container" tabindex="-1">
-        <header class="intro">
+        <header class="intro panel">
             <h1>Felix Danz</h1>
-            <p class="intro-role">Game Programmer <span class="intro-location">· Berlin, Germany</span></p>
+            <dl class="intro-facts">
+                <dt>Role</dt>
+                <dd>Game Programmer</dd>
+                <dt>Based in</dt>
+                <dd>Berlin, Germany</dd>
+            </dl>
         </header>
 
         <section id="experience" class="section" aria-labelledby="experience-title">
@@ -53,9 +58,12 @@
 
             <ol id="projects" class="timeline" role="list">
                 <li id="stratosphere" class="timeline-step">
-                    <article class="timeline-panel" aria-labelledby="stratosphere-title">
+                    <article class="timeline-panel panel" aria-labelledby="stratosphere-title">
                         <header class="panel-heading">
-                            <h3 id="stratosphere-title">Stratosphere Games GmbH</h3>
+                            <div>
+                                <p class="eyebrow">Studio</p>
+                                <h3 id="stratosphere-title">Stratosphere Games GmbH</h3>
+                            </div>
                             <p class="dates"><time datetime="2021-06">Jun 2021</time> – Present</p>
                         </header>
 
@@ -89,7 +97,7 @@
                         </div>
 
                         <section class="responsibilities" aria-labelledby="responsibilities-title">
-                            <h4 id="responsibilities-title">Selected responsibilities</h4>
+                            <h4 id="responsibilities-title" class="eyebrow">Selected responsibilities</h4>
                             <ul>
                                 <li>Develop <strong>deterministic combat simulations</strong> designed for server-side verification, with combat rules that run independently of Unity scenes and rendering.</li>
                                 <li>Build <strong>in-game battle replays</strong> so players can revisit past matches.</li>
@@ -100,9 +108,10 @@
                     </article>
                 </li>
                 <li id="games" class="timeline-step">
-                    <article class="timeline-panel" aria-labelledby="s4g-title">
+                    <article class="timeline-panel panel" aria-labelledby="s4g-title">
                         <header class="panel-heading">
                             <div>
+                                <p class="eyebrow">Education</p>
                                 <h3 id="s4g-title"><a href="https://www.school4games.net/">S4G School for Games</a></h3>
                                 <p class="program">Game Engineering · Game Programming</p>
                             </div>
@@ -138,10 +147,10 @@
         </section>
     </main>
 
-    <footer id="contact" class="container section contact" aria-labelledby="contact-title">
+    <footer id="contact" class="container section contact panel" aria-labelledby="contact-title">
         <h2 id="contact-title" class="section-title">Contact</h2>
         <ul class="contact-links">
-            <li><a href="mailto:felix.danz@pm.me">Email</a></li>
+            <li><a class="primary" href="mailto:felix.danz@pm.me">Email</a></li>
             <li><a href="https://www.linkedin.com/in/felix-danz-bb64a7182/">LinkedIn</a></li>
             <li><a href="https://github.com/felixdanz">GitHub</a></li>
             <li><a href="https://felix-danz.itch.io/">itch.io</a></li>

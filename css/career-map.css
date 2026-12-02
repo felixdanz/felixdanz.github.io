@@ -105,30 +105,13 @@ body.has-terrain {
     }
 }
 
-/* Text outside the timeline cards sits on the terrain, so it gets a frosted backing
-   and the page dividers (drawn for a flat background) are dropped. */
-.has-terrain .site-header,
-.has-terrain .intro,
-.has-terrain .contact {
+/* The header sits on the terrain, so it gets a frosted backing; the intro and contact
+   are solid panels. Page dividers (drawn for a flat background) are dropped. */
+.has-terrain .site-header {
+    border-bottom: 0;
     background: color-mix(in srgb, var(--background) 72%, transparent);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
-}
-
-.has-terrain .site-header {
-    border-bottom: 0;
-}
-
-.has-terrain .intro,
-.has-terrain .contact {
-    padding-inline: clamp(1rem, 3vw, 1.875rem);
-    border: 1px solid var(--line);
-    border-radius: 0.75rem;
-}
-
-.has-terrain .intro {
-    margin-top: clamp(1rem, 3vw, 2rem);
-    padding-block: clamp(1.25rem, 3vw, 2rem);
 }
 
 .has-terrain .intro h1 {
@@ -137,15 +120,7 @@ body.has-terrain {
 
 .has-terrain #experience {
     padding-top: clamp(1.5rem, 3vw, 2.5rem);
-}
-
-.has-terrain .section {
     border-top: 0;
-}
-
-.has-terrain .contact {
-    margin-block: 1.5rem clamp(1.5rem, 4vw, 2.5rem);
-    padding-block: clamp(1.25rem, 3vw, 2rem);
 }
 
 .has-scene .career-map-milestones {

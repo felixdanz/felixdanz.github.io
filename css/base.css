@@ -637,57 +637,119 @@ a:focus-visible {
 }
 
 .contact-links {
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.75rem;
+    width: 100%;
 }
 
-.contact-links a {
-    display: inline-flex;
+.contact-tile {
+    position: relative;
+    display: flex;
     align-items: center;
-    gap: 0.5rem;
-    min-height: 2.75rem;
-    padding: 0.5rem 1.5rem;
+    gap: 1rem;
+    height: 100%;
+    padding: 1rem 2.75rem 1rem 1rem;
     border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--panel);
-    font-size: var(--text-sm);
-    font-weight: 600;
+    border-radius: var(--radius);
+    background: var(--panel-raised);
+    color: var(--foreground);
     text-decoration: none;
+    transition: border-color var(--ease), transform var(--ease), box-shadow var(--ease);
 }
 
-.contact-links a::after {
+.contact-tile::after {
     content: "↗";
+    position: absolute;
+    top: 50%;
+    right: 1rem;
+    translate: 0 -50%;
     color: var(--accent);
     transition: transform var(--ease);
 }
 
-.contact-links a:hover {
-    border-color: var(--accent);
-    color: var(--foreground);
+.contact-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: calc(var(--radius) - 0.25rem);
+    background: var(--accent-soft);
 }
 
-.contact-links a:hover::after {
+.contact-icon::before {
+    content: "";
+    width: 1.375rem;
+    height: 1.375rem;
+    background: var(--accent);
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+}
+
+[data-icon="email"] { --icon: url(../resources/icons/icon_email.svg); }
+[data-icon="linkedin"] { --icon: url(../resources/icons/icon_linkedin.png); }
+[data-icon="github"] { --icon: url(../resources/icons/icon_github.png); }
+[data-icon="itchio"] { --icon: url(../resources/icons/icon_itchio.svg); }
+
+.contact-label {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    font-size: var(--text-base);
+    font-weight: 650;
+    line-height: 1.3;
+}
+
+.contact-label small {
+    overflow: hidden;
+    color: var(--muted);
+    font: 400 var(--text-xs)/1.4 var(--mono);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.contact-tile:hover {
+    border-color: var(--accent);
+    color: var(--foreground);
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
+}
+
+.contact-tile:hover::after {
     transform: translate(2px, -2px);
 }
 
 /* Email is the primary action. */
-.contact-links .primary {
+.contact-tile.primary {
     border-color: var(--accent);
     background: var(--accent);
     color: var(--on-accent);
 }
 
-.contact-links .primary::after {
+.contact-tile.primary::after {
     content: "→";
     color: inherit;
 }
 
-.contact-links .primary:hover {
+.contact-tile.primary .contact-icon {
+    background: color-mix(in srgb, var(--on-accent) 16%, transparent);
+}
+
+.contact-tile.primary .contact-icon::before {
+    background: var(--on-accent);
+}
+
+.contact-tile.primary small {
+    color: color-mix(in srgb, var(--on-accent) 75%, transparent);
+}
+
+.contact-tile.primary:hover {
     background: color-mix(in srgb, var(--accent) 85%, var(--foreground));
     color: var(--on-accent);
 }
 
-.contact-links .primary:hover::after {
+.contact-tile.primary:hover::after {
     transform: translateX(3px);
 }
 
@@ -707,6 +769,10 @@ a:focus-visible {
     .intro, .contact {
         flex-direction: column;
         align-items: start;
+    }
+
+    .contact-links {
+        grid-template-columns: 1fr;
     }
 
     .intro-facts {

@@ -81,9 +81,9 @@ function createScene(THREE) {
     rimGeometry.rotateZ(Math.PI / 6);
     rimGeometry.rotateX(-Math.PI / 2);
 
-    const routePaint = new THREE.MeshBasicMaterial({ color: 0xe9a75b });
-    const explored = new THREE.MeshBasicMaterial({ color: 0xadc4ad });
-    const active = new THREE.MeshBasicMaterial({ color: 0xffda92 });
+    const routePaint = new THREE.MeshBasicMaterial({ color: 0x6b93e7 });
+    const explored = new THREE.MeshBasicMaterial({ color: 0x66c3cc });
+    const active = new THREE.MeshBasicMaterial({ color: 0xe1bfff });
     const shapes = {
         cone: new THREE.ConeGeometry(0.5, 1, 6),
         pillar: new THREE.CylinderGeometry(0.46, 0.5, 1, 6),

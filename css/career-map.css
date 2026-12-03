@@ -16,7 +16,7 @@
     padding: 0.45rem 0.85rem;
     border: 1px solid var(--line);
     border-radius: 0.4rem;
-    background: #172725;
+    background: var(--panel);
     color: white;
     font-size: 0.875rem;
     font-weight: 650;
@@ -130,7 +130,7 @@ body.has-terrain {
     max-width: 36%;
     padding-inline: clamp(0.35rem, 1.65vw, 0.85rem);
     transform: translate(-50%, calc(-100% - 0.625rem));
-    border-color: #b7c8b7;
+    border-color: var(--cyan);
     text-align: center;
     overflow-wrap: anywhere;
     box-shadow: 0 0.25rem 0.75rem #0a1618aa;
@@ -142,7 +142,7 @@ body.has-terrain {
     top: 100%;
     left: 50%;
     height: 0.625rem;
-    border-left: 1px solid #b7c8b7;
+    border-left: 1px solid var(--cyan);
     content: "";
 }
 
@@ -151,16 +151,16 @@ body.has-terrain {
 }
 
 .career-map-milestones a[aria-current] {
-    border-color: #ffda92;
-    box-shadow: 0 0 0 2px #ffda92, 0 0.25rem 0.75rem #0a1618aa;
+    border-color: var(--lavender);
+    box-shadow: 0 0 0 2px var(--lavender), 0 0.25rem 0.75rem #0a1618aa;
 }
 
 .has-scene .career-map-milestones a[aria-current]::after {
-    border-color: #ffda92;
+    border-color: var(--lavender);
 }
 
 .has-scene .career-map-milestones a:focus-visible {
-    outline-color: #ffda92;
+    outline-color: var(--lavender);
 }
 
 #experience.has-map > .timeline {

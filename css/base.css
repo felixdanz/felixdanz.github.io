@@ -1,18 +1,22 @@
-/* Design tokens. Panels share one palette with the hex map: warm neutrals,
-   a slate surface, and the gold of the map's path as the single accent. */
+/* IDE-inspired palette, with neutral surfaces for readable content. */
 :root {
-    color-scheme: light;
-    --background: #f4f1e8;
-    --panel: #fffdf8;
-    --panel-raised: #fbf8f0;
-    --foreground: #1d2824;
-    --muted: #4c5953;
-    --line: #dcd6c6;
-    --accent: #87580e;
+    color-scheme: dark;
+    --background: #191a1c;
+    --panel: #22242a;
+    --panel-raised: #292b33;
+    --foreground: #f0eef5;
+    --muted: #b7b9c6;
+    --line: #454957;
+    --blue: #6b93e7;
+    --purple: #c090fd;
+    --cyan: #66c3cc;
+    --lavender: #e1bfff;
+    --green: #38cc9b;
+    --accent: var(--cyan);
     --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
     --rail: color-mix(in srgb, var(--muted) 50%, transparent);
-    --on-accent: #fffdf8;
-    --shadow: 0 1px 2px rgb(40 30 10 / 0.08), 0 1rem 2.5rem -1rem rgb(40 30 10 / 0.25);
+    --on-accent: #191a1c;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.16), 0 1rem 2.5rem -1rem rgb(0 0 0 / 0.45);
     --sans: system-ui, sans-serif;
     --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
 
@@ -93,7 +97,6 @@ a:focus-visible {
     min-height: 4.5rem;
 }
 
-/* The monogram is a map tile: a gold-edged hex. */
 .monogram {
     position: relative;
     isolation: isolate;
@@ -175,8 +178,6 @@ a:focus-visible {
     transform: none;
 }
 
-/* Shared panel surface: slate card with gold corner brackets, like a unit card in a strategy game. */
-
 .panel {
     position: relative;
     border: 1px solid var(--line);
@@ -184,6 +185,11 @@ a:focus-visible {
     background: linear-gradient(to bottom, var(--panel-raised), var(--panel));
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04), var(--shadow);
 }
+
+.intro.panel { --accent: var(--purple); }
+#stratosphere .panel { --accent: var(--cyan); }
+#games .panel { --accent: var(--lavender); }
+.contact.panel { --accent: var(--green); }
 
 .panel::before, .panel::after {
     content: "";
@@ -515,7 +521,6 @@ a:focus-visible {
     margin-top: 0.75rem;
 }
 
-/* Key phrases get a gold highlighter stroke instead of a second text color. */
 .responsibilities strong {
     color: var(--foreground);
     font-weight: 650;
@@ -726,7 +731,7 @@ a:focus-visible {
 }
 
 .contact-tile.primary small {
-    color: color-mix(in srgb, var(--on-accent) 75%, transparent);
+    color: var(--on-accent);
 }
 
 .contact-tile.primary:hover {

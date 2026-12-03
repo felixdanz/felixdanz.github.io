@@ -33,21 +33,6 @@
     font: var(--text-base)/1.55 var(--sans);
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        color-scheme: dark;
-        --background: #0d131a;
-        --panel: #131b25;
-        --panel-raised: #18222e;
-        --foreground: #eef2f6;
-        --muted: #a9b5c2;
-        --line: #283442;
-        --accent: #f2c57c;
-        --on-accent: #1a1306;
-        --shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 1.5rem 3rem -1rem rgb(0 0 0 / 0.6);
-    }
-}
-
 * {
     box-sizing: border-box;
 }

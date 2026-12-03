@@ -99,12 +99,6 @@ body.has-terrain {
         var(--veil) calc(var(--map-bottom) + 7rem));
 }
 
-@media (prefers-color-scheme: dark) {
-    .career-map-canvas::after {
-        --veil: color-mix(in srgb, var(--background) 86%, transparent);
-    }
-}
-
 /* The header sits on the terrain, so it gets a frosted backing; the intro and contact
    are solid panels. Page dividers (drawn for a flat background) are dropped. */
 .has-terrain .site-header {

@@ -50,6 +50,12 @@ body::after {
     pointer-events: none;
 }
 
+/* Game images sit above the scanlines so they stay clean. */
+.game img {
+    position: relative;
+    z-index: 11;
+}
+
 @keyframes blink {
     50% { opacity: 0; }
 }
@@ -131,47 +137,8 @@ a:focus-visible {
     color: var(--muted);
 }
 
-.monogram {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    flex: 0 0 auto;
-    width: 2.5rem;
-    height: 2.5rem;
-    place-items: center;
-    color: var(--accent);
-    font: 700 var(--text-xs)/1 var(--mono);
-    letter-spacing: 0.04em;
-    text-decoration: none;
-}
-
-.monogram::before, .monogram::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-}
-
-.monogram::before {
-    inset: 0;
-    background: var(--accent);
-}
-
-.monogram::after {
-    inset: 1.5px;
-    background: var(--panel);
-    transition: background-color var(--ease);
-}
-
 .brand:hover {
     color: var(--foreground);
-}
-
-.brand:hover .monogram {
-    color: var(--on-accent);
-}
-
-.brand:hover .monogram::after {
-    background: var(--accent);
 }
 
 .nav-links, .contact-links, .timeline, .roles, .favourite-games {
@@ -985,10 +952,6 @@ body {
         padding: 1.5rem 0 0;
         border-top: 1px solid var(--line);
         border-left: 0;
-    }
-
-    .brand-name {
-        display: none;
     }
 }
 

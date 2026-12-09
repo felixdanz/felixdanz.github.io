@@ -1,5 +1,26 @@
+/* The map's slot sits at the top of the content frame on every tab, so the terrain
+   behind the page never moves when tabs change. Off the Career tab the slot takes no
+   room (the panel slides up over it) and its waypoints are hidden. */
 .career-map {
-    margin-bottom: 1rem;
+    /* Short viewports shrink the map so the first timeline card still peeks in below it. */
+    --map-height: clamp(18rem, min(42vw, 100svh - 28rem), 29rem);
+    margin: var(--panel-pad) var(--panel-pad) 0;
+}
+
+body:not([data-tab="career"]) .career-map {
+    visibility: hidden;
+}
+
+body:not([data-tab="career"]) .career-map:not(.has-scene) {
+    display: none;
+}
+
+body:not([data-tab="career"]) .career-map.has-scene {
+    margin-bottom: calc(-1 * (var(--map-height) + var(--panel-pad)));
+}
+
+[data-tab="career"] #career.has-map {
+    padding-top: 1rem;
 }
 
 .career-map-milestones {
@@ -24,7 +45,7 @@
     text-decoration: none;
 }
 
-.career-map-milestones a[href="#games"] {
+.career-map-milestones a[href="#s4g"] {
     background: white;
     color: #242424;
 }
@@ -49,7 +70,7 @@
     opacity: 0.75;
 }
 
-.career-map-milestones a[href="#games"] .milestone-note {
+.career-map-milestones a[href="#s4g"] .milestone-note {
     color: #4a4a4a;
 }
 
@@ -63,8 +84,7 @@
 
 .career-map.has-scene {
     position: relative;
-    /* Short viewports shrink the map so the first timeline card still peeks in below it. */
-    height: clamp(18rem, min(42vw, 100svh - 28rem), 29rem);
+    height: var(--map-height);
 }
 
 body.has-terrain {
@@ -87,6 +107,8 @@ body.has-terrain {
     height: 100%;
 }
 
+/* The veil lifts around the map's slot and dims the rest. It is the same on every tab,
+   so the backdrop never changes colour when tabs switch. */
 .career-map-canvas::after {
     --veil: color-mix(in srgb, var(--background) 88%, transparent);
     content: "";
@@ -99,22 +121,16 @@ body.has-terrain {
         var(--veil) calc(var(--map-bottom) + 7rem));
 }
 
-/* The header sits on the terrain, so it gets a frosted backing; the intro and contact
-   are solid panels. Page dividers (drawn for a flat background) are dropped. */
+/* The header sits on the terrain, so it gets a frosted backing. On Career the content
+   frame turns see-through so the map reads as part of the page. */
 .has-terrain .site-header {
-    border-bottom: 0;
     background: color-mix(in srgb, var(--background) 72%, transparent);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
 }
 
-.has-terrain .intro h1 {
-    font-size: clamp(2.75rem, 6.5vw, 5rem);
-}
-
-.has-terrain #experience {
-    padding-top: clamp(1.5rem, 3vw, 2.5rem);
-    border-top: 0;
+.has-terrain[data-tab="career"] .content {
+    background: color-mix(in srgb, var(--panel) 35%, transparent);
 }
 
 .has-scene .career-map-milestones {
@@ -163,11 +179,11 @@ body.has-terrain {
     outline-color: var(--lavender);
 }
 
-#experience.has-map > .timeline {
+#career.has-map > .timeline {
     padding-inline-start: 0;
 }
 
-#experience.has-map > .timeline > .timeline-step::before,
-#experience.has-map > .timeline > .timeline-step::after {
+#career.has-map > .timeline > .timeline-step::before,
+#career.has-map > .timeline > .timeline-step::after {
     display: none;
 }

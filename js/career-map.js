@@ -43,7 +43,7 @@ for (const milestone of milestones) {
 }
 window.addEventListener("hashchange", selectFromLocation);
 selectFromLocation();
-map.closest("#experience").classList.add("has-map");
+document.getElementById("career").classList.add("has-map");
 map.hidden = false;
 
 const canvasHost = document.querySelector(".career-map-canvas");
@@ -71,9 +71,10 @@ function createScene(THREE) {
     sun.position.set(-5, 9, 3);
     scene.add(sun);
 
-    const school = milestones.find(({ panel }) => panel.id === "games");
+    const school = milestones.find(({ panel }) => panel.id === "s4g");
     const studio = milestones.find(({ panel }) => panel.id === "stratosphere");
-    const route = [school.hex, [-1, 2], [0, 1], [1, 0], studio.hex];
+    // Both waypoints share hex row 0, so the route runs straight across the screen.
+    const route = [school.hex, [-1, 0], [0, 0], [1, 0], studio.hex];
     const milestonesByHex = new Map(milestones.map((entry) => [String(entry.hex), entry]));
     const tileGeometry = new THREE.CylinderGeometry(0.985, 0.985, 1, 6);
     const tileMaterial = new THREE.MeshLambertMaterial();
@@ -461,6 +462,9 @@ function createScene(THREE) {
     screen.frustumCulled = false;
 
     updateScene = () => {
+        // The terrain is built on the first resize with a visible map; until the Career tab
+        // has been opened there is nothing to draw.
+        if (!milestones.every((entry) => entry.rim)) return;
         for (const entry of milestones) {
             entry.rim.material = entry === selected ? active : explored;
         }

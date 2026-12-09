@@ -3,25 +3,32 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Felix Danz, gameplay programmer at Stratosphere Games in Berlin. A timeline of my roles, education, and games.">
-    <meta name="theme-color" content="#f4f1e8">
+    <meta name="description" content="Felix Danz, gameplay programmer at Stratosphere Games in Berlin. Games, personal projects, career, and contact.">
+    <meta name="theme-color" content="#191a1c">
     <title>Felix Danz | Game Programmer</title>
     <link rel="icon" type="image/png" href="resources/icons/favicon.png">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/career-map.css">
+    <script defer src="js/tabs.js"></script>
     <script defer src="js/career-map.js"></script>
 </head>
 <body id="top">
     <div class="career-map-canvas" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Skip to content</a>
 
+    <!-- Header -->
     <header class="site-header">
         <div class="container header-inner">
-            <a class="monogram" href="#top" aria-label="Felix Danz, home">FD</a>
+            <a class="brand" href="#top" aria-label="Felix Danz, home">
+                <span class="monogram" aria-hidden="true">FD</span>
+                <span class="brand-name">Felix Danz</span>
+            </a>
             <nav aria-label="Main navigation">
                 <ul class="nav-links">
-                    <li><a href="#experience">Timeline</a></li>
-                    <li><a href="about.html">About Me</a></li>
+                    <li class="nav-tab"><a href="#games">Games</a></li>
+                    <li class="nav-tab"><a href="#career">Career</a></li>
+                    <li class="nav-tab"><a href="#projects">Projects</a></li>
+                    <li class="nav-tab"><a href="#about">About Me</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
             </nav>
@@ -29,128 +36,250 @@
     </header>
 
     <main id="main" class="container" tabindex="-1">
+        <!-- Introduction -->
         <header class="intro panel">
-            <h1>Felix Danz</h1>
+            <div class="intro-main">
+                <p class="eyebrow">Game Programmer · Berlin</p>
+                <h1>Felix Danz</h1>
+            </div>
             <div class="intro-aside">
                 <dl class="intro-facts">
                     <dt>Role</dt>
-                    <dd>Game Programmer</dd>
+                    <dd>Gameplay Programmer</dd>
+                    <dt>Studio</dt>
+                    <dd>Stratosphere Games</dd>
                     <dt>Based in</dt>
                     <dd>Berlin, Germany</dd>
                 </dl>
-                <a class="intro-cta" href="mailto:felix.danz@pm.me">Contact Felix</a>
+                <a class="intro-cta" href="mailto:felix.danz@pm.me">Contact Me</a>
             </div>
         </header>
 
-        <section id="experience" class="section" aria-labelledby="experience-title">
-            <h2 id="experience-title" class="section-title">Timeline</h2>
+        <!-- Content -->
+        <section class="content" aria-label="Portfolio">
+            <div class="tab-bar" role="tablist" aria-label="Portfolio sections" hidden>
+                <a class="tab" role="tab" href="#games" id="tab-games" aria-controls="games">Games</a>
+                <a class="tab" role="tab" href="#career" id="tab-career" aria-controls="career">Career</a>
+                <a class="tab" role="tab" href="#projects" id="tab-projects" aria-controls="projects">Projects<small>personal</small></a>
+                <a class="tab" role="tab" href="#about" id="tab-about" aria-controls="about">About Me</a>
+            </div>
 
+            <!-- The hex map sits behind every tab; its waypoints only show on Career. -->
             <div class="career-map" hidden>
                 <nav class="career-map-milestones" aria-label="Career milestones">
-                    <a href="#games" data-hex="-2,2" data-date="2019-10">
+                    <a href="#s4g" data-hex="-2,0" data-date="2019-10">
                         <img src="resources/icons/s4g.png" width="355" height="167" alt="S4G School for Games">
                         <span class="milestone-note">Game Programming<small>2019 – 2021</small></span>
                     </a>
-                    <a href="#stratosphere" data-hex="2,-1" data-date="2023-12">
+                    <a href="#stratosphere" data-hex="2,0" data-date="2023-12">
                         <img src="resources/icons/stratosphere-games.svg" width="616" height="175" alt="Stratosphere Games">
                         <span class="milestone-note">Gameplay Programmer<small>since 2021</small></span>
                     </a>
                 </nav>
             </div>
 
-            <ol id="projects" class="timeline" role="list">
-                <li id="stratosphere" class="timeline-step">
-                    <article class="timeline-panel panel" aria-labelledby="stratosphere-title">
-                        <header class="panel-heading">
-                            <div>
-                                <p class="eyebrow">Studio</p>
-                                <h3 id="stratosphere-title">Stratosphere Games GmbH</h3>
-                            </div>
-                            <p class="dates"><time datetime="2021-06">Jun 2021</time> – Present</p>
-                        </header>
+            <!-- Games -->
+            <section id="games" class="tab-panel" role="tabpanel" aria-labelledby="tab-games games-title">
+                <h2 id="games-title" class="panel-title">Games</h2>
 
-                        <div class="studio-work">
-                            <ol class="roles" role="list" aria-label="Roles at Stratosphere Games">
-                                <li>
-                                    <h4>Gameplay Programmer</h4>
-                                    <p class="dates"><time datetime="2023-12">Dec 2023</time> – Present</p>
-                                </li>
-                                <li>
-                                    <h4>Junior Programmer</h4>
-                                    <p class="dates"><time datetime="2021-10">Oct 2021</time> – <time datetime="2023-12">Dec 2023</time></p>
-                                </li>
-                                <li>
-                                    <h4>Working Student</h4>
-                                    <p class="dates"><time datetime="2021-08">Aug 2021</time> – <time datetime="2021-09">Sep 2021</time></p>
-                                </li>
-                                <li>
-                                    <h4>Development Intern</h4>
-                                    <p class="dates"><time datetime="2021-06">Jun 2021</time> – <time datetime="2021-08">Aug 2021</time></p>
-                                </li>
-                            </ol>
+                <p class="eyebrow group-label">Professional</p>
+                <article class="game featured-game">
+                    <a href="https://dawnofages.online/">
+                        <img src="resources/games/dawn-of-ages.jpg" width="960" height="387" alt="">
+                    </a>
+                    <div class="game-body">
+                        <h3><a href="https://dawnofages.online/">Dawn of Ages</a></h3>
+                        <p class="game-meta">Stratosphere Games · 2021 – present</p>
+                        <p>Medieval strategy game for mobile and PC. Lead a city state through the epochs: build up your empire, train and customise your armies, and take on rivals in battles and clan wars.</p>
+                    </div>
+                </article>
 
-                            <article class="game featured-game">
-                                <a href="https://dawnofages.online/">
-                                    <img src="resources/games/dawn-of-ages.jpg" width="960" height="387" loading="lazy" alt="">
-                                    <h4>Dawn of Ages</h4>
-                                </a>
-                                <p>Medieval strategy game</p>
-                            </article>
-                        </div>
-
-                        <section class="responsibilities" aria-labelledby="responsibilities-title">
-                            <h4 id="responsibilities-title" class="eyebrow">Selected responsibilities</h4>
-                            <ul>
-                                <li>Develop <strong>deterministic combat simulations</strong> designed for server-side verification, with combat rules that run independently of Unity scenes and rendering.</li>
-                                <li>Build <strong>in-game battle replays</strong> so players can revisit past matches.</li>
-                                <li>Create <strong>developer tools</strong> to reproduce battle scenarios and debug combat behavior.</li>
-                                <li>Maintain <strong>Jenkins CI/CD pipelines</strong> for Android and iOS builds.</li>
-                            </ul>
-                        </section>
+                <p class="eyebrow group-label">Student projects · S4G</p>
+                <div class="games">
+                    <article class="game">
+                        <a href="https://s4g.itch.io/through-the-untold-pages">
+                            <img src="resources/games/untold-pages.jpg" width="630" height="500" loading="lazy" alt="">
+                            <h3>Through the Untold Pages</h3>
+                        </a>
+                        <p class="game-meta">Metroidvania demo · Unity</p>
                     </article>
-                </li>
-                <li id="games" class="timeline-step">
-                    <article class="timeline-panel panel" aria-labelledby="s4g-title">
-                        <header class="panel-heading">
-                            <div>
-                                <p class="eyebrow">Education</p>
-                                <h3 id="s4g-title"><a href="https://www.school4games.net/">S4G School for Games</a></h3>
-                                <p class="program">Game Engineering · Game Programming</p>
-                            </div>
-                            <p class="dates"><time datetime="2019-10">Oct 2019</time> – <time datetime="2021-09">Sep 2021</time></p>
-                        </header>
-
-                        <div class="games">
-                            <article class="game">
-                                <a href="https://s4g.itch.io/through-the-untold-pages">
-                                    <img src="resources/games/untold-pages.jpg" width="630" height="500" loading="lazy" alt="">
-                                    <h4>Through the Untold Pages</h4>
-                                </a>
-                                <p>Metroidvania demo · Unity</p>
-                            </article>
-                            <article class="game">
-                                <a href="https://s4g.itch.io/tanktics">
-                                    <img src="resources/games/tanktics.jpg" width="615" height="500" loading="lazy" alt="">
-                                    <h4>Tanktics</h4>
-                                </a>
-                                <p>Turn-based tank tactics · Unity</p>
-                            </article>
-                            <article class="game">
-                                <a href="https://s4g.itch.io/rico-sheriff">
-                                    <img src="resources/games/rico-sheriff.jpg" width="800" height="450" loading="lazy" alt="">
-                                    <h4>Rico-Sheriff</h4>
-                                </a>
-                                <p>Western puzzle game · Godot</p>
-                            </article>
-                        </div>
+                    <article class="game">
+                        <a href="https://s4g.itch.io/tanktics">
+                            <img src="resources/games/tanktics.jpg" width="615" height="500" loading="lazy" alt="">
+                            <h3>Tanktics</h3>
+                        </a>
+                        <p class="game-meta">Turn-based tank tactics · Unity</p>
                     </article>
-                </li>
-            </ol>
+                    <article class="game">
+                        <a href="https://s4g.itch.io/rico-sheriff">
+                            <img src="resources/games/rico-sheriff.jpg" width="800" height="450" loading="lazy" alt="">
+                            <h3>Rico-Sheriff</h3>
+                        </a>
+                        <p class="game-meta">Western puzzle game · Godot</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Career -->
+            <section id="career" class="tab-panel" role="tabpanel" aria-labelledby="tab-career career-title">
+                <h2 id="career-title" class="panel-title">Career</h2>
+
+                <ol class="timeline" role="list">
+                    <li id="stratosphere" class="timeline-step">
+                        <article class="timeline-panel panel" aria-labelledby="stratosphere-title">
+                            <header class="panel-heading">
+                                <div>
+                                    <p class="eyebrow">Studio</p>
+                                    <h3 id="stratosphere-title">Stratosphere Games GmbH</h3>
+                                </div>
+                                <p class="dates"><time datetime="2021-06">Jun 2021</time> – Present</p>
+                            </header>
+
+                            <div class="studio-work">
+                                <ol class="roles" role="list" aria-label="Roles at Stratosphere Games">
+                                    <li>
+                                        <h4>Gameplay Programmer</h4>
+                                        <p class="dates"><time datetime="2023-12">Dec 2023</time> – Present</p>
+                                    </li>
+                                    <li>
+                                        <h4>Junior Programmer</h4>
+                                        <p class="dates"><time datetime="2021-10">Oct 2021</time> – <time datetime="2023-12">Dec 2023</time></p>
+                                    </li>
+                                    <li>
+                                        <h4>Working Student</h4>
+                                        <p class="dates"><time datetime="2021-08">Aug 2021</time> – <time datetime="2021-09">Sep 2021</time></p>
+                                    </li>
+                                    <li>
+                                        <h4>Development Intern</h4>
+                                        <p class="dates"><time datetime="2021-06">Jun 2021</time> – <time datetime="2021-08">Aug 2021</time></p>
+                                    </li>
+                                </ol>
+
+                                <section class="responsibilities" aria-labelledby="responsibilities-title">
+                                    <h4 id="responsibilities-title" class="eyebrow">Selected responsibilities</h4>
+                                    <ul>
+                                        <li>Develop <strong>deterministic combat simulations</strong> designed for server-side verification, with combat rules that run independently of Unity scenes and rendering.</li>
+                                        <li>Build <strong>in-game battle replays</strong> so players can revisit past matches.</li>
+                                        <li>Create <strong>developer tools</strong> to reproduce battle scenarios and debug combat behavior.</li>
+                                        <li>Maintain <strong>Jenkins CI/CD pipelines</strong> for Android and iOS builds.</li>
+                                    </ul>
+                                </section>
+                            </div>
+                        </article>
+                    </li>
+                    <li id="s4g" class="timeline-step">
+                        <article class="timeline-panel panel" aria-labelledby="s4g-title">
+                            <header class="panel-heading">
+                                <div>
+                                    <p class="eyebrow">Education</p>
+                                    <h3 id="s4g-title"><a href="https://www.school4games.net/">S4G School for Games</a></h3>
+                                    <p class="program">Game Engineering · Game Programming</p>
+                                </div>
+                                <p class="dates"><time datetime="2019-10">Oct 2019</time> – <time datetime="2021-09">Sep 2021</time></p>
+                            </header>
+                            <p class="program">Three student games shipped in Unity and Godot. <a class="text-link" href="#games">See them under Games</a></p>
+                        </article>
+                    </li>
+                </ol>
+            </section>
+
+            <!-- Projects (personal) -->
+            <section id="projects" class="tab-panel" role="tabpanel" aria-labelledby="tab-projects projects-title">
+                <h2 id="projects-title" class="panel-title">Personal projects</h2>
+                <div class="empty-state">
+                    <p class="eyebrow">Work in progress</p>
+                    <p>Personal projects will show up here soon. Until then, my side work lives on <a href="https://github.com/felixdanz">GitHub</a> and <a href="https://felix-danz.itch.io/">itch.io</a>.</p>
+                </div>
+            </section>
+
+            <!-- About Me -->
+            <section id="about" class="tab-panel" role="tabpanel" aria-labelledby="tab-about about-title">
+                <h2 id="about-title" class="panel-title">About Me</h2>
+                <p class="eyebrow group-label">Favourite games</p>
+                <ul class="favourite-games" role="list">
+                    <li class="game">
+                        <a href="https://store.steampowered.com/app/427520/Factorio/">
+                            <img src="resources/games/factorio.jpg" width="300" height="450" loading="lazy" alt="">
+                            <div class="game-caption">
+                                <h3>Factorio</h3>
+                                <p>Factory automation</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="game">
+                        <a href="https://store.steampowered.com/app/489830/The_Elder_Scrolls_V_Skyrim_Special_Edition/">
+                            <img src="resources/games/skyrim.jpg" width="300" height="450" loading="lazy" alt="">
+                            <div class="game-caption">
+                                <h3>Skyrim</h3>
+                                <p>Open-world fantasy RPG</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="game">
+                        <a href="https://store.steampowered.com/app/238960/Path_of_Exile/">
+                            <img src="resources/games/path-of-exile.jpg" width="300" height="450" loading="lazy" alt="">
+                            <div class="game-caption">
+                                <h3>Path of Exile</h3>
+                                <p>Dark fantasy action RPG</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="game">
+                        <a href="https://store.steampowered.com/app/1091500/Cyberpunk_2077/">
+                            <img src="resources/games/cyberpunk-2077.jpg" width="300" height="450" loading="lazy" alt="">
+                            <div class="game-caption">
+                                <h3>Cyberpunk 2077</h3>
+                                <p>Open-world sci-fi RPG</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="game">
+                        <a href="https://store.steampowered.com/app/1808500/ARC_Raiders/">
+                            <img src="resources/games/arc-raiders.jpg" width="300" height="450" loading="lazy" alt="">
+                            <div class="game-caption">
+                                <h3>ARC Raiders</h3>
+                                <p>Sci-fi extraction shooter</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="game">
+                        <a href="https://store.steampowered.com/app/228200/Company_of_Heroes/">
+                            <img src="resources/games/company-of-heroes.jpg" width="300" height="450" loading="lazy" alt="">
+                            <div class="game-caption">
+                                <h3>Company of Heroes</h3>
+                                <p>WWII real-time strategy</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="game">
+                        <a href="https://store.steampowered.com/app/108600/Project_Zomboid/">
+                            <img src="resources/games/project-zomboid.jpg" width="300" height="450" loading="lazy" alt="">
+                            <div class="game-caption">
+                                <h3>Project Zomboid</h3>
+                                <p>Zombie survival sandbox</p>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="game">
+                        <a href="https://store.steampowered.com/app/1086940/Baldurs_Gate_3/">
+                            <img src="resources/games/baldurs-gate-3.jpg" width="300" height="450" loading="lazy" alt="">
+                            <div class="game-caption">
+                                <h3>Baldur’s Gate 3</h3>
+                                <p>Turn-based fantasy RPG</p>
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </section>
         </section>
     </main>
 
-    <footer id="contact" class="container section contact panel" aria-labelledby="contact-title">
-        <h2 id="contact-title" class="section-title">Contact</h2>
+    <!-- Contacts -->
+    <footer id="contact" class="container contact panel" aria-labelledby="contact-title">
+        <div class="contact-intro">
+            <h2 id="contact-title" class="panel-title">Contact</h2>
+            <p>Open to a chat about gameplay, tools, or simulation work.</p>
+        </div>
         <ul class="contact-links">
             <li><a class="contact-tile primary" href="mailto:felix.danz@pm.me" data-icon="email">
                 <span class="contact-icon" aria-hidden="true"></span>

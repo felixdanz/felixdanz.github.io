@@ -97,6 +97,18 @@ a:focus-visible {
     min-height: 4.5rem;
 }
 
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+}
+
+.brand-name {
+    font-weight: 650;
+    letter-spacing: -0.02em;
+}
+
 .monogram {
     position: relative;
     isolation: isolate;
@@ -129,15 +141,19 @@ a:focus-visible {
     transition: background-color var(--ease);
 }
 
-.monogram:hover {
+.brand:hover {
+    color: var(--foreground);
+}
+
+.brand:hover .monogram {
     color: var(--on-accent);
 }
 
-.monogram:hover::after {
+.brand:hover .monogram::after {
     background: var(--accent);
 }
 
-.nav-links, .contact-links, .timeline, .roles {
+.nav-links, .contact-links, .timeline, .roles, .favourite-games {
     margin: 0;
     padding: 0;
     list-style: none;
@@ -187,8 +203,11 @@ a:focus-visible {
 }
 
 .intro.panel { --accent: var(--purple); }
-#stratosphere .panel { --accent: var(--cyan); }
-#games .panel { --accent: var(--lavender); }
+#games { --accent: var(--cyan); }
+#projects { --accent: var(--blue); }
+#about { --accent: var(--lavender); }
+#career { --accent: var(--cyan); }
+#s4g .panel { --accent: var(--lavender); }
 .contact.panel { --accent: var(--green); }
 
 .panel::before, .panel::after {
@@ -226,16 +245,18 @@ a:focus-visible {
 /* Intro */
 
 .intro {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1.5rem 3rem;
-    padding-block: clamp(3.5rem, 8vw, 6.5rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 2rem 3rem;
+}
+
+.intro-main .eyebrow {
+    margin-bottom: 0.75rem;
 }
 
 .intro h1 {
-    font-size: clamp(3.25rem, 9.5vw, 7.5rem);
+    font-size: clamp(2.75rem, 7vw, 5rem);
     font-weight: 720;
     letter-spacing: -0.055em;
     line-height: 0.98;
@@ -306,29 +327,166 @@ a:focus-visible {
     padding: clamp(1.5rem, 3.5vw, 2.5rem);
 }
 
+/* The four page blocks from the wireframe share one vertical rhythm. */
 .intro.panel {
     margin-top: clamp(1rem, 3vw, 2rem);
 }
 
-.contact.panel {
-    margin-block: 1.5rem clamp(1.5rem, 4vw, 2.5rem);
+.intro.panel, .content {
+    margin-bottom: clamp(1.25rem, 3vw, 2rem);
 }
 
-.section {
-    padding-block: clamp(2.5rem, 5vw, 4rem);
-    border-top: 1px solid var(--line);
-    scroll-margin-top: 1rem;
+/* Bottom space lives on the body, not as a margin on the last panel: a margin would
+   collapse out of the body and cut the career map's terrain off at the panel's edge. */
+body {
+    padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
 }
 
-.section-title {
+.panel-title {
+    margin-bottom: 1.5rem;
     font-size: var(--text-2xl);
     font-weight: 650;
     letter-spacing: -0.05em;
     line-height: 1.1;
 }
 
-#experience > .section-title {
-    margin-bottom: 1.5rem;
+.group-label {
+    margin-bottom: 1rem;
+}
+
+* + .group-label {
+    margin-top: 2.5rem;
+}
+
+.text-link {
+    color: var(--accent);
+    white-space: nowrap;
+}
+
+.text-link::after {
+    content: " →";
+}
+
+/* Content: a framed area with a row of tabs along its top edge. */
+
+.content {
+    --panel-pad: clamp(1.25rem, 3.5vw, 2.5rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+    box-shadow: var(--shadow);
+    scroll-margin-top: 1rem;
+    transition: background-color var(--ease);
+}
+
+.tab-bar {
+    position: relative;
+    display: flex;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--line);
+    border-radius: var(--radius) var(--radius) 0 0;
+    background: var(--background);
+    scrollbar-width: none;
+}
+
+.tab-bar[hidden] {
+    display: none;
+}
+
+.tab {
+    position: relative;
+    display: flex;
+    flex: none;
+    align-items: baseline;
+    gap: 0.4rem;
+    min-height: 3.25rem;
+    padding: 0.9rem clamp(1rem, 2.5vw, 1.75rem);
+    border-right: 1px solid var(--line);
+    color: var(--muted);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.tab small {
+    color: var(--muted);
+    font: 400 var(--text-xs)/1 var(--mono);
+    opacity: 0.8;
+}
+
+.tab:first-child {
+    border-top-left-radius: calc(var(--radius) - 1px);
+}
+
+.tab:hover {
+    background: var(--panel);
+    color: var(--foreground);
+}
+
+/* The open tab merges into the panel below and carries the accent bar along its top. */
+.tab[aria-selected="true"] {
+    margin-bottom: -1px;
+    background: var(--panel);
+    color: var(--foreground);
+}
+
+.tab[aria-selected="true"]::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 2px;
+    background: var(--tab-accent, var(--accent));
+}
+
+.tab:focus-visible {
+    outline-offset: -4px;
+}
+
+#tab-games { --tab-accent: var(--cyan); }
+#tab-projects { --tab-accent: var(--blue); }
+#tab-about { --tab-accent: var(--lavender); }
+#tab-career { --tab-accent: var(--cyan); }
+
+.tab-panel {
+    padding: var(--panel-pad);
+    scroll-margin-top: 1rem;
+}
+
+/* Without tabs the sections stack, so dividers separate them. */
+.tab-panel + .tab-panel {
+    border-top: 1px solid var(--line);
+}
+
+.has-tabs .tab-panel + .tab-panel {
+    border-top: 0;
+}
+
+/* With tabs, the tab itself names the panel. */
+.has-tabs .tab-panel > .panel-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.empty-state {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 48ch;
+    margin-inline: auto;
+    padding: clamp(2rem, 6vw, 4rem) 1.5rem;
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    color: var(--muted);
+    text-align: center;
+}
+
+.empty-state a {
+    color: var(--foreground);
 }
 
 /* Timeline */
@@ -428,7 +586,7 @@ a:focus-visible {
 
 .studio-work {
     display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
     align-items: start;
     gap: 2rem clamp(1.5rem, 4vw, 3rem);
 }
@@ -487,9 +645,8 @@ a:focus-visible {
 }
 
 .responsibilities {
-    margin-top: 2rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--line);
+    padding-left: clamp(1.5rem, 4vw, 3rem);
+    border-left: 1px solid var(--line);
 }
 
 .responsibilities ul {
@@ -557,23 +714,51 @@ a:focus-visible {
     filter: brightness(1.08);
 }
 
+/* The studio game gets a wide card: screenshot beside its story. */
+.featured-game {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 1.5rem clamp(1.5rem, 4vw, 2.5rem);
+    padding: clamp(1rem, 2.5vw, 1.25rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel-raised);
+}
+
 .featured-game img {
     aspect-ratio: 16 / 9;
 }
 
-.timeline .game h4::after {
+.featured-game h3 {
+    font-size: var(--text-xl);
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+}
+
+.featured-game h3 a {
+    display: inline;
+    text-decoration: none;
+}
+
+.featured-game .game-meta {
+    margin-block: 0.25rem 1rem;
+    font: var(--text-xs)/1.5 var(--mono);
+    color: var(--accent);
+}
+
+.games h3::after, .featured-game h3::after {
     content: " ↗";
     color: var(--accent);
     font-weight: 500;
 }
 
+/* Compact cover cards: as many ~8.5rem columns as fit. */
 .favourite-games {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(0.75rem, 2vw, 1.25rem);
-    margin: 1.5rem 0 0;
-    padding: 0;
-    list-style: none;
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+    gap: 0.75rem;
 }
 
 .favourite-games a {
@@ -594,18 +779,25 @@ a:focus-visible {
 }
 
 .game-caption {
-    padding: clamp(0.625rem, 2vw, 1rem);
+    padding: 0.5rem 0.625rem 0.625rem;
 }
 
 .game-caption p {
-    font-size: var(--text-sm);
+    font-size: var(--text-xs);
+    line-height: 1.4;
 }
 
-.game h4 {
+.games h3 {
     margin-top: 1rem;
 }
 
-.game h4, .game-caption h3 {
+.game-caption h3 {
+    font-size: var(--text-sm);
+    font-weight: 650;
+    line-height: 1.3;
+}
+
+.games h3 {
     font-size: var(--text-lg);
     font-weight: 650;
     line-height: 1.3;
@@ -619,18 +811,25 @@ a:focus-visible {
 /* Contact */
 
 .contact {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
     align-items: center;
-    gap: 1.5rem 2rem;
+    gap: 1.5rem clamp(1.5rem, 4vw, 3rem);
+    scroll-margin-top: 1rem;
+}
+
+.contact .panel-title {
+    margin-bottom: 0.5rem;
+}
+
+.contact-intro p {
+    color: var(--muted);
 }
 
 .contact-links {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.75rem;
-    width: 100%;
 }
 
 .contact-tile {
@@ -750,14 +949,29 @@ a:focus-visible {
 }
 
 @media (max-width: 54rem) {
-    .studio-work {
+    .studio-work, .featured-game, .contact {
         grid-template-columns: 1fr;
+    }
+
+    .responsibilities {
+        padding: 1.5rem 0 0;
+        border-top: 1px solid var(--line);
+        border-left: 0;
+    }
+
+    .brand-name {
+        display: none;
     }
 }
 
 @media (max-width: 44rem) {
-    .intro, .contact {
-        flex-direction: column;
+    /* The tab bar already offers these on small screens. */
+    .nav-tab {
+        display: none;
+    }
+
+    .intro {
+        grid-template-columns: 1fr;
         align-items: start;
     }
 
@@ -777,9 +991,5 @@ a:focus-visible {
 
     .games {
         grid-template-columns: 1fr;
-    }
-
-    .favourite-games {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }

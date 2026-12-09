@@ -726,8 +726,35 @@ body {
     background: var(--panel-raised);
 }
 
+.featured-game + .featured-game {
+    margin-top: 1rem;
+}
+
 .featured-game img {
     aspect-ratio: 16 / 9;
+}
+
+.game .store-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin-top: 1rem;
+    font-size: var(--text-sm);
+}
+
+/* Marks a game that hasn't fully launched yet. */
+.game .game-status {
+    justify-self: start;
+    width: fit-content;
+    margin-bottom: 0.75rem;
+    padding: 0.125rem 0.625rem;
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font: 600 var(--text-xs)/1.5 var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
 .featured-game h3 {

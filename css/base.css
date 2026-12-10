@@ -751,10 +751,10 @@ body {
     font-weight: 500;
 }
 
-/* Compact cover cards: as many ~8.5rem columns as fit. */
 .favourite-games {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+    grid-template-columns: repeat(auto-fill, min(100%, 7.5rem));
+    justify-content: center;
     gap: 0.75rem;
 }
 

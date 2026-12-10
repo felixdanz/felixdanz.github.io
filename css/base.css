@@ -361,6 +361,11 @@ body {
     margin-top: 2.5rem;
 }
 
+/* Clear break between the studio games and the student projects. */
+.featured-game + .group-label {
+    margin-top: 4rem;
+}
+
 .text-link {
     color: var(--accent);
     white-space: nowrap;
@@ -662,7 +667,12 @@ body {
 .games {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2rem 1.5rem;
+    gap: 1.5rem 1.25rem;
+}
+
+/* Student projects stay secondary to the studio games: shorter thumbnails. */
+.games .game img {
+    aspect-ratio: 16 / 10;
 }
 
 .game a {
@@ -783,7 +793,7 @@ body {
 }
 
 .games h3 {
-    margin-top: 1rem;
+    margin-top: 0.75rem;
 }
 
 .game-caption h3 {
